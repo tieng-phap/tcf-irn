@@ -24,13 +24,28 @@
   .acard .lnk { background:none; border:0; color:var(--accent); cursor:pointer; text-decoration:underline; padding:4px 8px 0 0; font-size:14px; }
   #amsg { min-height:22px; margin-top:10px; font-size:14px; } #amsg.bad { color:#d23c3c; }
   /* khung ứng dụng */
-  header { position:sticky; top:0; z-index:20; background:var(--card); border-bottom:1px solid var(--line); padding:6px 14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-  header .brand { font-weight:700; color:var(--accent); margin-right:6px; } #tabs { display:flex; flex-wrap:wrap; gap:2px; flex:1; }
-  .tab { border:0; background:transparent; padding:8px 12px; cursor:pointer; color:var(--text); border-bottom:3px solid transparent; }
-  .tab.on { border-color:var(--accent); color:var(--accent); font-weight:700; } .tab.hid { opacity:.5; text-decoration:line-through; }
-  .lang button { border:1px solid var(--line); background:var(--bg); color:var(--text); padding:4px 10px; cursor:pointer; font-size:13px; }
-  .lang button.on { background:var(--accent); color:var(--head-text); } #me { font-size:13px; color:var(--muted); }
-  #atools { background:var(--alert-bg); border-bottom:1px solid var(--alert-line); padding:6px 14px; }
+  #top { position:sticky; top:0; z-index:20; background:var(--card); box-shadow:0 1px 0 var(--line); }
+  .hbar { display:flex; align-items:center; gap:12px; padding:8px 16px; border-bottom:1px solid var(--line); }
+  .hbar .brand { font-weight:800; font-size:1.15rem; color:var(--accent); letter-spacing:.2px; flex:1; white-space:nowrap; }
+  .who { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); min-width:0; }
+  #me { display:flex; align-items:center; gap:6px; min-width:0; }
+  .who .em { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:40vw; }
+  .badge { font-size:11px; font-weight:700; padding:1px 7px; border-radius:20px; background:var(--accent); color:var(--head-text); }
+  .hbar .chk { margin:0; padding:5px 12px; font-size:13px; }
+  .nbar { display:flex; align-items:center; gap:10px; padding:0 16px; max-width:100%; }
+  #tabs { display:flex; gap:2px; flex:1; min-width:0; overflow-x:auto; scrollbar-width:thin; }
+  .tab { border:0; background:transparent; padding:11px 12px 8px; cursor:pointer; color:var(--text); border-bottom:3px solid transparent; white-space:nowrap; font-size:15px; }
+  .tab:hover { color:var(--accent); } .tab.on { border-color:var(--accent); color:var(--accent); font-weight:700; } .tab.hid { opacity:.5; text-decoration:line-through; }
+  .tab.adm { margin-left:auto; color:var(--muted); } .tab.adm.on { color:var(--accent); }
+  .lang { display:flex; flex:none; } .lang button { border:1px solid var(--line); background:var(--bg); color:var(--text); padding:3px 9px; cursor:pointer; font-size:12px; }
+  .lang button:first-child { border-radius:6px 0 0 6px; } .lang button:last-child { border-radius:0 6px 6px 0; } .lang button + button { border-left:0; }
+  .lang button.on { background:var(--accent); color:var(--head-text); border-color:var(--accent); }
+  #atools { background:var(--alert-bg); border-top:1px solid var(--alert-line); padding:6px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:14px; }
+  #atools .sp { flex:1; }
+  .adm-tb td { vertical-align:middle; } .adm-tb .act { white-space:nowrap; } .adm-tb .act button { padding:3px 9px; font-size:13px; }
+  .adm-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:10px; }
+  .pill { font-size:12px; padding:1px 8px; border-radius:20px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
+  @media (max-width:760px) { .hbar { padding:6px 10px; } .nbar { padding:0 10px; gap:6px; } .tab { padding:10px 9px 7px; font-size:14px; } .who .em { max-width:34vw; } .docsel { max-width:120px; } }
   main { max-width:1000px; margin:0 auto; padding:18px 14px 60px; }
   section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:16px 0; }
   section.alert { background:var(--alert-bg); border-left:5px solid var(--alert-line); }
@@ -68,7 +83,7 @@
   .mbar.stk .slot { margin-bottom:0; }
   .qblk.grp { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:12px; }
   .qno { font-weight:700; color:var(--accent); margin-bottom:6px; }
-  .docsel { font-weight:700; color:var(--accent); padding:5px 8px; max-width:220px; }
+  .docsel { font-weight:700; color:var(--accent); padding:4px 6px; max-width:200px; border-radius:8px; flex:none; }
   .rn.inpg { background:var(--alert-bg); }
   .pic.img img { width:320px; height:320px; max-width:100%; object-fit:contain; border-radius:8px; border:1px solid var(--line); background:#fff; display:block; }
   .pic.au iframe { width:320px; max-width:100%; height:80px; border:0; } .pic.vd iframe,.pic.vd video { width:100%; height:300px; border:0; } .pic audio { width:320px; max-width:100%; height:45px; display:block; } .slot { margin-bottom:10px; }
@@ -89,15 +104,19 @@
 <div id="auth"><div class="acard" id="acard"></div></div>
 
 <div id="app" style="display:none">
-  <header>
-    <span class="brand">TCF Prep</span>
-    <select id="docsel" class="docsel" title="Tài liệu / Document"></select>
-    <nav id="tabs"></nav>
-    <span class="lang"><button id="l-both" class="on">FR+VI</button><button id="l-fr">FR</button><button id="l-vi">VI</button></span>
-    <span id="me"></span><button class="chk alt" id="out">Thoát / Quitter</button>
-  </header>
-  <div id="atools" style="display:none"></div>
-  <main><div id="cadmin"></div><div id="tabc"></div></main>
+  <div id="top">
+    <header class="hbar">
+      <span class="brand">📘 TCF Prep</span>
+      <span class="who"><span id="me"></span><button class="chk alt" id="out">Đăng xuất</button></span>
+    </header>
+    <div class="nbar">
+      <select id="docsel" class="docsel" title="Tài liệu / Document"></select>
+      <nav id="tabs"></nav>
+      <span class="lang"><button id="l-both" class="on">FR+VI</button><button id="l-fr">FR</button><button id="l-vi">VI</button></span>
+    </div>
+    <div id="atools" style="display:none"></div>
+  </div>
+  <main><div id="tabc"></div></main>
 </div>
 <div id="toast"></div>
 
@@ -110,7 +129,7 @@ window.TCF_API = "https://script.google.com/macros/s/AKfycbwnd0CZpBbhDrJfjXyyHH1
 var GAS=typeof google!=='undefined'&&google.script&&google.script.run;
 var API_URL=/^https:\/\/script\.google(usercontent)?\.com\//.test(window.TCF_API||'')?window.TCF_API:'';
 var HAS=!!(GAS||API_URL);
-var TOK='',ME=null,DOCS=[],CURDOC='',TABS=[],PAGES={},Q=[],IMG={},AUD={},VID={},CUR='',EDIT=false,QIS={},ANS={},QS=[],PG=[];
+var ADM='__admin',LAST='',TOK='',ME=null,DOCS=[],CURDOC='',TABS=[],PAGES={},Q=[],IMG={},AUD={},VID={},CUR='',EDIT=false,QIS={},ANS={},QS=[],PG=[];
 try{TOK=localStorage.getItem('tcf-t')||'';CURDOC=localStorage.getItem('tcf-doc')||'';}catch(e){}
 function $(i){return document.getElementById(i);}
 function mk(t,c,h){var e=document.createElement(t);if(c)e.className=c;e.innerHTML=h||'';return e;}
@@ -177,8 +196,9 @@ function apply(d){
   TABS=(d.tabs||[]).map(function(t){t.doc=t.doc||'tcf-irn';return t;});
   PAGES=d.pages||{};IMG=d.images||{};AUD=d.audio||{};VID=d.videos||{};Q=fromRows(d.rows||[]);
   if(!DOCS.some(function(x){return x.id===CURDOC;}))CURDOC=DOCS[0].id;
-  if(!docTabs().some(function(t){return t.id===CUR;})){var dt=docTabs();CUR=dt.length?dt[0].id:'';}
-  $('me').textContent=ME.email+(ME.role==='admin'?' · admin':'');
+  if(CUR===ADM&&ME.role!=='admin')CUR='';
+  if(CUR!==ADM&&!docTabs().some(function(t){return t.id===CUR;})){var dt=docTabs();CUR=dt.length?dt[0].id:'';}
+  $('me').innerHTML='<span class="em" title="'+esc(ME.email)+'">👤 '+esc(ME.name&&ME.name!=='Admin'?ME.name:ME.email)+'</span>'+(ME.role==='admin'?'<span class="badge">admin</span>':'');
   drawDocs();tools();show(CUR);
 }
 function reload(){return R('boot').then(apply).catch(function(e){alert(errm(e));});}
@@ -191,20 +211,27 @@ function docTabs(){return TABS.filter(function(t){return t.doc===CURDOC;});}
 function drawDocs(){var s=$('docsel');s.innerHTML='';
   DOCS.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent='📚 '+x.title+(x.visible?'':' (ẩn)');if(x.id===CURDOC)o.selected=true;s.appendChild(o);});
   s.style.display=DOCS.length>1||(ME&&ME.role==='admin')?'':'none';}
-$('docsel').onchange=function(){CURDOC=this.value;try{localStorage.setItem('tcf-doc',CURDOC);}catch(e){}var dt=docTabs();CUR=dt.length?dt[0].id:'';$('cadmin').innerHTML='';tools();show(CUR);};
+$('docsel').onchange=function(){CURDOC=this.value;try{localStorage.setItem('tcf-doc',CURDOC);}catch(e){}if(CUR!==ADM){var dt=docTabs();CUR=dt.length?dt[0].id:'';}tools();show(CUR);};
 
 /* chiều cao header → để thanh media dính ngay dưới header */
-function setHH(){var h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');}
+function setHH(){var h=$('top');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');}
 window.addEventListener('resize',setHH);
-if(window.ResizeObserver)new ResizeObserver(setHH).observe(document.querySelector('header'));
+if(window.ResizeObserver)new ResizeObserver(setHH).observe($('top'));
 
 /* ---------- Tab ---------- */
-function drawTabs(){var n=$('tabs');n.innerHTML='';docTabs().forEach(function(t){var b=mk('button','tab'+(t.id===CUR?' on':'')+(t.visible?'':' hid'),t.title.replace(/</g,'&lt;'));b.onclick=function(){CUR=t.id;if($('cadmin'))$('cadmin').innerHTML='';tools();show(t.id);};n.appendChild(b);});setHH();}
+function drawTabs(){var n=$('tabs');n.innerHTML='';
+  function add(id,label,cls){var b=mk('button','tab'+cls+(id===CUR?' on':''),label);b.onclick=function(){CUR=id;tools();show(id);};n.appendChild(b);}
+  docTabs().forEach(function(t){add(t.id,t.title.replace(/</g,'&lt;'),t.visible?'':' hid');});
+  if(ME&&ME.role==='admin')add(ADM,'⚙️ Quản trị',' adm');
+  var on=n.querySelector('.tab.on');if(on&&on.scrollIntoView)try{on.scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}
+  setHH();}
 function show(id){
   CUR=id;drawTabs();var t=curTab(),c=$('tabc');
-  if(!t){c.innerHTML='<p class="vi">Tài liệu này chưa có tab nào.'+(ME&&ME.role==='admin'?' Bấm ✏️ Chỉnh sửa → ➕ Tab.':'')+'</p>';return;}
+  if(id===ADM&&ME&&ME.role==='admin'){adminPage();return;}
+  LAST=id;
+  if(!t){c.innerHTML='<p class="vi">Tài liệu này chưa có tab nào.'+(ME&&ME.role==='admin'?' Vào ⚙️ Quản trị → ➕ Thêm tab.':'')+'</p>';return;}
   if(t.type==='quiz'){renderQuiz();return;}
-  c.innerHTML='<div class="pg">'+(PAGES[id]||'<section><p class="vi">Trang trống. Admin: bấm ✏️ Chỉnh sửa → “</> Sửa HTML”.</p></section>')+'</div>';
+  c.innerHTML='<div class="pg">'+(PAGES[id]||'<section><p class="vi">Trang trống. Admin: ⚙️ Quản trị → Bật chỉnh sửa → “&lt;/&gt; Sửa HTML”.</p></section>')+'</div>';
   if(EDIT)setEditable(true);
 }
 var SEL='h1,h2,h3,p,li,td,th,span.fr,span.vi,summary';
@@ -222,38 +249,82 @@ function htmlEditor(){var c=$('tabc'),ta=mk('textarea','',''),b1=mk('button','ch
   b1.onclick=function(){PAGES[CUR]=ta.value;R('savePage',CUR,ta.value).then(function(){toast('✔ Đã lưu');show(CUR);}).catch(function(e){alert(errm(e));});};b2.onclick=function(){show(CUR);};
   c.innerHTML='';c.appendChild(mk('p','vi','Sửa HTML của tab (dùng thẻ &lt;section&gt;, &lt;h2&gt;, &lt;p&gt;, &lt;span class="fr"&gt;/&lt;span class="vi"&gt;…). Tối đa ~50.000 ký tự.'));c.appendChild(ta);c.appendChild(b1);c.appendChild(b2);}
 
-/* ---------- Thanh công cụ admin ---------- */
-function tools(){var t=$('atools');t.innerHTML='';if(!ME||ME.role!=='admin'){t.style.display='none';return;}t.style.display='';
+/* ---------- Thanh chỉnh sửa (chỉ hiện khi đang bật chỉnh sửa, ở tab nội dung) ---------- */
+function tools(){var t=$('atools');t.innerHTML='';
+  if(!ME||ME.role!=='admin'||!EDIT||CUR===ADM){t.style.display='none';setHH();return;}
+  t.style.display='';
   function b(l,f,alt){var x=mk('button','chk'+(alt?' alt':''),l);x.onclick=f;t.appendChild(x);}
-  b(EDIT?'✔ Thoát chỉnh sửa':'✏️ Chỉnh sửa',function(){EDIT=!EDIT;$('cadmin').innerHTML='';tools();show(CUR);});
-  b('👥 Tài khoản',usersPanel,1);
-  if(EDIT){
-    t.appendChild(mk('span','',' 📚 Tài liệu: '));
-    b('➕',function(){var n=prompt('Tên tài liệu mới (ví dụ: Grammaire progressive B1):');if(!n)return;R('addDoc',n).then(function(id){CURDOC=id;CUR='';try{localStorage.setItem('tcf-doc',id);}catch(e){}return reload();}).catch(function(e){alert(errm(e));});},1);
-    b('✎',function(){var d=curDoc();if(!d)return;var n=prompt('Tên tài liệu:',d.title);if(n)R('renameDoc',CURDOC,n).then(reload);},1);
-    b('▲',function(){R('moveDoc',CURDOC,-1).then(reload);},1);b('▼',function(){R('moveDoc',CURDOC,1).then(reload);},1);
-    b('👁',function(){R('toggleDoc',CURDOC).then(reload);},1);
-    b('🗑',function(){var d=curDoc();if(d&&confirm('Xóa tài liệu “'+d.title+'” và các tab của nó khỏi menu?\n(Nội dung trang/câu hỏi vẫn còn trong Sheet.)'))R('deleteDoc',CURDOC).then(function(){CURDOC='';return reload();}).catch(function(e){alert(errm(e));});},1);
-    t.appendChild(mk('span','',' │ Tab: '));
-    b('➕ Tab',function(){var n=prompt('Tên tab mới:');if(!n)return;var ty=prompt('Loại tab: html (nội dung tự do) hoặc quiz','html');R('addTab',n,ty,CURDOC).then(function(id){CUR=id;return reload();});},1);
-    b('✎ Tên tab',function(){var t0=curTab();if(!t0)return;var n=prompt('Tên mới:',t0.title);if(n)R('renameTab',CUR,n).then(reload);},1);
-    b('◀',function(){R('moveTab',CUR,-1).then(reload);},1);b('▶',function(){R('moveTab',CUR,1).then(reload);},1);
-    b('👁 Ẩn/Hiện',function(){R('toggleTab',CUR).then(reload);},1);
-    b('🗑 Xóa tab',function(){if(confirm('Xóa tab này?'))R('deleteTab',CUR).then(reload);},1);
-    var ct=curTab();if(ct&&ct.type==='quiz')b('➕ Thêm câu hỏi',addQ,1);else if(ct)b('&lt;/&gt; Sửa HTML',htmlEditor,1);
-    t.appendChild(mk('span','vi',' Bấm vào chữ để sửa trực tiếp; tự lưu khi bấm ra ngoài.'));
-  }
+  t.appendChild(mk('b','','✏️ Đang chỉnh sửa'));
+  var ct=curTab();
+  if(ct&&ct.type==='quiz'){b('➕ Thêm câu hỏi',addQ,1);t.appendChild(mk('span','vi','Bấm “✏️ Sửa nội dung câu” dưới mỗi câu; kéo thả ảnh/audio/video vào các ô màu.'));}
+  else if(ct){b('&lt;/&gt; Sửa HTML',htmlEditor,1);t.appendChild(mk('span','vi','Bấm vào chữ để sửa trực tiếp; tự lưu khi bấm ra ngoài.'));}
+  t.appendChild(mk('span','sp',''));
+  b('✔ Thoát chỉnh sửa',function(){EDIT=false;tools();show(CUR);});
   setHH();
 }
-function usersPanel(){var p=$('cadmin');if(p.innerHTML){p.innerHTML='';return;}
+
+/* ---------- Tab ⚙️ Quản trị ---------- */
+function adminPage(){
+  var c=$('tabc'),d=curDoc();c.innerHTML='';
+  function sec(title,html){var s=mk('section','',(title?'<h2>'+title+'</h2>':'')+(html||''));c.appendChild(s);return s;}
+  function btn(l,f,alt,tip){var x=mk('button','chk'+(alt?' alt':''),l);x.onclick=f;if(tip)x.title=tip;return x;}
+  function busy(p){return p.then(reload).catch(function(e){alert(errm(e));});}
+
+  /* 1. Chế độ chỉnh sửa */
+  var s1=sec('✏️ Chế độ chỉnh sửa','<p class="vi">'+(EDIT?'Đang <b>BẬT</b>: mở một tab để sửa chữ, câu hỏi, ảnh/audio/video.':'Đang <b>TẮT</b>: trang hiển thị như người học thấy.')+'</p>');
+  s1.appendChild(btn(EDIT?'✔ Tắt chỉnh sửa':'✏️ Bật chỉnh sửa',function(){EDIT=!EDIT;
+    if(EDIT){var back=LAST&&docTabs().some(function(t){return t.id===LAST;})?LAST:(docTabs()[0]||{}).id;if(back){CUR=back;tools();show(back);toast('✏️ Đã bật chỉnh sửa');return;}}
+    tools();adminPage();}));
+
+  /* 2. Tài liệu */
+  var h='<p class="vi">Mỗi tài liệu là một bộ tab riêng (giới thiệu, luyện nghe, đọc hiểu, ngữ pháp…). Chọn tài liệu ở ô 📚 trên thanh menu.</p><div class="table-wrap"><table class="adm-tb" style="min-width:0"><tr><th>Tài liệu</th><th>Số tab</th><th>Trạng thái</th><th>Thao tác</th></tr>';
+  DOCS.forEach(function(x,i){var nt=TABS.filter(function(t){return t.doc===x.id;}).length;
+    h+='<tr data-i="'+i+'"><td>'+(x.id===CURDOC?'<b>▸ '+esc(x.title)+'</b>':esc(x.title))+'</td><td>'+nt+'</td><td><span class="pill">'+(x.visible?'hiện':'ẩn')+'</span></td><td class="act"></td></tr>';});
+  h+='</table></div>';
+  var s2=sec('📚 Tài liệu',h);
+  [].forEach.call(s2.querySelectorAll('tr[data-i]'),function(tr){var x=DOCS[+tr.getAttribute('data-i')],td=tr.querySelector('.act');
+    if(x.id!==CURDOC)td.appendChild(btn('Chọn',function(){CURDOC=x.id;try{localStorage.setItem('tcf-doc',x.id);}catch(e){}drawDocs();show(ADM);},0));
+    td.appendChild(btn('✎',function(){var n=prompt('Tên tài liệu:',x.title);if(n)busy(R('renameDoc',x.id,n));},1,'Đổi tên'));
+    td.appendChild(btn('▲',function(){busy(R('moveDoc',x.id,-1));},1,'Lên'));
+    td.appendChild(btn('▼',function(){busy(R('moveDoc',x.id,1));},1,'Xuống'));
+    td.appendChild(btn(x.visible?'👁 Ẩn':'👁 Hiện',function(){busy(R('toggleDoc',x.id));},1));
+    td.appendChild(btn('🗑',function(){if(confirm('Xóa tài liệu “'+x.title+'” và các tab của nó khỏi menu?\n(Nội dung trang/câu hỏi vẫn còn trong Sheet.)'))busy(R('deleteDoc',x.id).then(function(){if(x.id===CURDOC)CURDOC='';}));},1,'Xóa'));});
+  var r2=mk('div','adm-row','<input id="nd" placeholder="Tên tài liệu mới, ví dụ: Grammaire progressive B1" style="flex:1;min-width:220px">');
+  r2.appendChild(btn('➕ Thêm tài liệu',function(){var n=$('nd').value.trim();if(!n)return;
+    R('addDoc',n).then(function(id){CURDOC=id;try{localStorage.setItem('tcf-doc',id);}catch(e){}return reload();}).catch(function(e){alert(errm(e));});}));
+  s2.appendChild(r2);
+
+  /* 3. Tab của tài liệu đang chọn */
+  var dt=docTabs();
+  h='<p class="vi">Loại <b>html</b> = trang nội dung tự do; <b>quiz</b> = bài luyện tập có câu hỏi.</p><div class="table-wrap"><table class="adm-tb" style="min-width:0"><tr><th>Tab</th><th>Loại</th><th>Trạng thái</th><th>Thao tác</th></tr>';
+  dt.forEach(function(t,i){var nq=t.type==='quiz'?' · '+Q.filter(function(x){return x.set===t.id;}).length+' câu':'';
+    h+='<tr data-i="'+i+'"><td>'+esc(t.title)+'</td><td><span class="pill">'+t.type+nq+'</span></td><td><span class="pill">'+(t.visible?'hiện':'ẩn')+'</span></td><td class="act"></td></tr>';});
+  if(!dt.length)h+='<tr><td colspan="4" class="vi">Chưa có tab nào.</td></tr>';
+  h+='</table></div>';
+  var s3=sec('🗂 Các tab của “'+esc(d?d.title:'')+'”',h);
+  [].forEach.call(s3.querySelectorAll('tr[data-i]'),function(tr){var t=dt[+tr.getAttribute('data-i')],td=tr.querySelector('.act');
+    td.appendChild(btn('Mở',function(){CUR=t.id;tools();show(t.id);},0));
+    td.appendChild(btn('✎',function(){var n=prompt('Tên tab:',t.title);if(n)busy(R('renameTab',t.id,n));},1,'Đổi tên'));
+    td.appendChild(btn('◀',function(){busy(R('moveTab',t.id,-1));},1,'Sang trái'));
+    td.appendChild(btn('▶',function(){busy(R('moveTab',t.id,1));},1,'Sang phải'));
+    td.appendChild(btn(t.visible?'👁 Ẩn':'👁 Hiện',function(){busy(R('toggleTab',t.id));},1));
+    td.appendChild(btn('🗑',function(){if(confirm('Xóa tab “'+t.title+'”?'))busy(R('deleteTab',t.id));},1,'Xóa'));});
+  var r3=mk('div','adm-row','<input id="ntn" placeholder="Tên tab mới" style="flex:1;min-width:180px"><select id="ntt"><option value="html">html – trang nội dung</option><option value="quiz">quiz – luyện tập</option></select>');
+  r3.appendChild(btn('➕ Thêm tab',function(){var n=$('ntn').value.trim();if(!n)return;
+    R('addTab',n,$('ntt').value,CURDOC).then(function(){return reload();}).catch(function(e){alert(errm(e));});}));
+  s3.appendChild(r3);
+
+  /* 4. Tài khoản */
+  var s4=sec('👥 Tài khoản','<p class="vi">⏳ Đang tải…</p>');
   R('listUsers').then(function(us){
-    var h='<section><h2>👥 Tài khoản (tab Users)</h2><div class="table-wrap"><table style="min-width:0"><tr><th>Email</th><th>Tên</th><th>Xác thực</th><th>Role</th><th>Đăng nhập gần nhất</th></tr>';
-    us.forEach(function(u){h+='<tr><td>'+u[0]+'</td><td>'+u[2]+'</td><td>'+u[3]+'</td><td><select data-m="'+u[0]+'">'+['admin','user','blocked'].map(function(r){return '<option'+(u[1]===r?' selected':'')+'>'+r+'</option>';}).join('')+'</select></td><td>'+u[4]+'</td></tr>';});
-    h+='</table></div><p style="margin-top:10px"><input id="nu" type="email" placeholder="email@gmail.com" style="width:50%"> <select id="nr"><option>user</option><option>admin</option></select> <button class="chk" id="na">Thêm / Cập nhật</button></p><span class="vi" id="nm"></span></section>';
-    p.innerHTML=h;
-    [].forEach.call(p.querySelectorAll('select[data-m]'),function(s){s.onchange=function(){R('setRole',s.getAttribute('data-m'),s.value).then(function(){$('nm').textContent='✔ Đã lưu';}).catch(function(e){alert(errm(e));});};});
-    $('na').onclick=function(){var m=$('nu').value.trim();if(!m)return;R('setRole',m,$('nr').value).then(function(){p.innerHTML='';usersPanel();}).catch(function(e){alert(errm(e));});};
-  }).catch(function(e){alert(errm(e));});}
+    var h='<div class="table-wrap"><table style="min-width:0"><tr><th>Email</th><th>Tên</th><th>Xác thực</th><th>Role</th><th>Đăng nhập gần nhất</th></tr>';
+    us.forEach(function(u){h+='<tr><td>'+esc(u[0])+'</td><td>'+esc(u[2])+'</td><td>'+u[3]+'</td><td><select data-m="'+esc(u[0])+'">'+['admin','user','blocked'].map(function(r){return '<option'+(u[1]===r?' selected':'')+'>'+r+'</option>';}).join('')+'</select></td><td>'+esc(u[4])+'</td></tr>';});
+    h+='</table></div><div class="adm-row"><input id="nu" type="email" placeholder="email@gmail.com" style="flex:1;min-width:200px"><select id="nr"><option>user</option><option>admin</option></select><button class="chk" id="na">Thêm / Cập nhật</button><span class="vi" id="nm"></span></div>';
+    s4.innerHTML='<h2>👥 Tài khoản</h2>'+h;
+    [].forEach.call(s4.querySelectorAll('select[data-m]'),function(sl){sl.onchange=function(){R('setRole',sl.getAttribute('data-m'),sl.value).then(function(){$('nm').textContent='✔ Đã lưu';}).catch(function(e){alert(errm(e));});};});
+    $('na').onclick=function(){var m=$('nu').value.trim();if(!m)return;R('setRole',m,$('nr').value).then(function(){if(CUR===ADM)adminPage();}).catch(function(e){alert(errm(e));});};
+  }).catch(function(e){s4.innerHTML='<h2>👥 Tài khoản</h2><p class="warn vi">'+esc(errm(e))+'</p>';});
+}
 
 /* ---------- Ảnh / audio / video: ô kéo thả (admin) ---------- */
 function kindOf(k){return k.indexOf('au')===0?'au':k.indexOf('vd')===0?'vd':'img';}
