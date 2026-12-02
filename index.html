@@ -46,7 +46,7 @@
   .adm-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:10px; }
   .pill { font-size:12px; padding:1px 8px; border-radius:20px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
   @media (max-width:760px) { .hbar { padding:6px 10px; } .nbar { padding:0 10px; gap:6px; } .tab { padding:10px 9px 7px; font-size:14px; } .who .em { max-width:34vw; } .docsel { max-width:120px; } }
-  main { max-width:1000px; margin:0 auto; padding:18px 14px 60px; }
+  main { max-width:1100px; margin:0 auto; padding:18px 14px 60px; }
   section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:16px 0; }
   section.alert { background:var(--alert-bg); border-left:5px solid var(--alert-line); }
   .table-wrap { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:14.5px; min-width:520px; }
@@ -54,9 +54,12 @@
   [data-ed] { outline:1px dashed var(--accent); outline-offset:2px; cursor:text; }
   #toast { position:fixed; right:14px; bottom:14px; background:var(--accent); color:var(--head-text); padding:8px 14px; border-radius:8px; display:none; z-index:50; }
   /* quiz dạng slide */
-  .qwrap { display:grid; grid-template-columns:132px 1fr; gap:12px; align-items:start; }
-  .rail { max-height:80vh; overflow:auto; position:sticky; top:70px; padding-right:2px; } .rsec { font-size:11px; font-weight:700; color:var(--accent); margin:10px 0 4px; line-height:1.25; } .rgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
-  .rn { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:6px; padding:3px 0; font-size:12px; cursor:pointer; }
+  .qwrap { display:grid; grid-template-columns:204px minmax(0,1fr); gap:14px; align-items:start; }
+  .rail { position:sticky; top:calc(var(--hh,60px) + 12px); max-height:calc(100vh - var(--hh,60px) - 24px); overflow-y:auto; overflow-x:hidden; padding:4px 8px 6px 4px; scrollbar-gutter:stable; scrollbar-width:thin; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  .rsec { font-size:11.5px; font-weight:700; color:var(--accent); margin:10px 2px 5px; line-height:1.25; } .rsec:first-child { margin-top:4px; }
+  .rgrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+  .rn { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:7px; padding:6px 0; font-size:13px; cursor:pointer; min-width:0; font-variant-numeric:tabular-nums; }
+  .rn:hover { border-color:var(--accent); }
   .rn.cur { outline:2px solid var(--accent); font-weight:700; } .rn.ok { background:rgba(40,160,80,.28); } .rn.ko { background:rgba(210,60,60,.28); }
   .slide { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
   .slide h3 small { color:var(--muted); font-weight:400; }
@@ -85,6 +88,14 @@
   .qno { font-weight:700; color:var(--accent); margin-bottom:6px; }
   .docsel { font-weight:700; color:var(--accent); padding:4px 6px; max-width:200px; border-radius:8px; flex:none; }
   .rn.inpg { background:var(--alert-bg); }
+  .imdesc { border:2px dashed var(--line); border-radius:8px; padding:10px 12px; font-size:14px; background:var(--bg); }
+  .imdesc .t { font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; } .imdesc p { margin:0 0 4px; }
+  .pg details.cor { border:1px solid var(--line); border-left:4px solid #16a34a; border-radius:8px; padding:6px 12px; margin:12px 0; background:var(--bg); }
+  .pg details.cor > summary { cursor:pointer; font-weight:700; color:var(--accent); padding:4px 0; }
+  .pg details.cor[open] > summary { margin-bottom:8px; border-bottom:1px solid var(--line); }
+  .pg h4 { color:var(--accent); margin:12px 0 6px; font-size:1rem; } .pg h5 { margin:10px 0 4px; font-size:.95rem; }
+  .pg .eoq { font-size:1.05rem; background:var(--alert-bg); border-left:4px solid var(--alert-line); padding:8px 12px; border-radius:6px; }
+  .pg .src { color:var(--muted); } .pg section.dom { background:var(--accent); } .pg section.dom h2, .pg section.dom .vi { color:var(--head-text); margin:0; }
   .pic.img img { width:320px; height:320px; max-width:100%; object-fit:contain; border-radius:8px; border:1px solid var(--line); background:#fff; display:block; }
   .pic.au iframe { width:320px; max-width:100%; height:80px; border:0; } .pic.vd iframe,.pic.vd video { width:100%; height:300px; border:0; } .pic audio { width:320px; max-width:100%; height:45px; display:block; } .slot { margin-bottom:10px; }
   .ph { border:2px dashed var(--line); padding:14px; border-radius:8px; text-align:center; font-size:13px; }
@@ -96,7 +107,7 @@
   .ed { margin-top:6px; font-size:13px; } .ed input[type=file],.ed input[type=url] { display:block; width:100%; margin:4px 0; }
   .drop { border:2px dashed var(--accent); border-radius:8px; padding:8px; text-align:center; } .slot.over .drop { background:var(--alert-bg); }
   .ed textarea { width:100%; margin-bottom:4px; }
-  @media (max-width:760px) { .qwrap { grid-template-columns:1fr; } .rail { max-height:none; position:static; } .rgrid { grid-template-columns:repeat(8,1fr); } .split { grid-template-columns:1fr; } .ptab td, .ptab th { padding:5px 6px; font-size:13px; } }
+  @media (max-width:760px) { .qwrap { grid-template-columns:1fr; } .rail { max-height:none; position:static; } .rgrid { grid-template-columns:repeat(auto-fill,minmax(42px,1fr)); } .split { grid-template-columns:1fr; } .ptab td, .ptab th { padding:5px 6px; font-size:13px; } }
 </style>
 </head>
 <body>
@@ -247,7 +258,7 @@ function savePg(){var pg=document.querySelector('#tabc .pg');if(!pg)return;var c
 function htmlEditor(){var c=$('tabc'),ta=mk('textarea','',''),b1=mk('button','chk','Lưu HTML'),b2=mk('button','chk alt','Hủy');
   ta.style.cssText='width:100%;min-height:55vh;font-family:monospace;font-size:13px';ta.value=PAGES[CUR]||'';
   b1.onclick=function(){PAGES[CUR]=ta.value;R('savePage',CUR,ta.value).then(function(){toast('✔ Đã lưu');show(CUR);}).catch(function(e){alert(errm(e));});};b2.onclick=function(){show(CUR);};
-  c.innerHTML='';c.appendChild(mk('p','vi','Sửa HTML của tab (dùng thẻ &lt;section&gt;, &lt;h2&gt;, &lt;p&gt;, &lt;span class="fr"&gt;/&lt;span class="vi"&gt;…). Tối đa ~50.000 ký tự.'));c.appendChild(ta);c.appendChild(b1);c.appendChild(b2);}
+  c.innerHTML='';c.appendChild(mk('p','vi','Sửa HTML của tab (dùng thẻ &lt;section&gt;, &lt;h2&gt;, &lt;p&gt;, &lt;span class="fr"&gt;/&lt;span class="vi"&gt;…). Trang dài sẽ được tự chia vào nhiều ô trong Sheet.'));c.appendChild(ta);c.appendChild(b1);c.appendChild(b2);}
 
 /* ---------- Thanh chỉnh sửa (chỉ hiện khi đang bật chỉnh sửa, ở tab nội dung) ---------- */
 function tools(){var t=$('atools');t.innerHTML='';
@@ -436,7 +447,7 @@ function segsOf(x){var o=[];lines(x.tr).forEach(function(s){o.push({k:'doc',s:s}
   if(x.t===1||x.t===3)x.o.forEach(function(t,i){if(String(t).trim())o.push({k:'prop',s:'ABCD'.charAt(i)+'. '+t});});
   lines(x.q).forEach(function(s){o.push({k:'q',s:s});});return o;}
 var KL={doc:'🎧 Le document sonore · Bài nghe',prop:'Les quatre propositions · 4 phát biểu (nghe)',q:'La question · Câu hỏi (nghe)',qs:'Les questions · Các câu hỏi (nghe)'};
-function secOf(x){if(x.set!=='quiz')return x.lv?'Niveau '+x.lv:'Questions';return x.n<=12?'Se préparer · Chuẩn bị':'S’entraîner · '+x.lv;}
+function secOf(x){if(x.set!=='quiz')return x.lv||'Questions';return x.n<=12?'Se préparer · Chuẩn bị':'S’entraîner · '+x.lv;}
 function stOf(x){var a=ANS[aKey(x)];return a?(a.c===x.a?'ok':'ko'):'';}
 function pagesOf(qs){var out=[],cur=null;qs.forEach(function(x){if(x.g&&cur&&cur[0].g===x.g)cur.push(x);else{cur=[x];out.push(cur);}});return out;}
 function qi(){return QIS[CUR]||0;}
@@ -483,6 +494,9 @@ function qBlock(x,grp,onAns){
   if(grp)w.appendChild(mk('div','qno','Question '+x.n));
   var sp=mk('div','split'+((EDIT||hasImg)?'':' one')),Lf=mk('div','left'),Rt=mk('div','right');
   if(EDIT||hasImg){Lf.appendChild(slot(k));sp.appendChild(Lf);}
+  else if(x.im){var d=mk('div','imdesc','<div class="t">🖼 '+(x.t===2?'Bốn hình / Les quatre images':'Hình / L’image')+' (mô tả)</div>');
+    lines(x.im).forEach(function(z){d.appendChild(mk('p',/^→/.test(z)?'vi':'fr',esc(z.replace(/^→\s*/,''))));});
+    Lf.appendChild(d);sp.appendChild(Lf);sp.classList.remove('one');}
   var box=mk('div','opts'+(letters?' lt':'')),a0=ANS[aKey(x)];
   x.o.forEach(function(t,i){var l='ABCD'.charAt(i);box.appendChild(mk('label','opt'+(letters?' lt':''),'<input type="radio" name="'+esc(nm)+'" value="'+l+'"'+(a0&&a0.c===l?' checked':'')+'> <b>'+l+'</b>'+(letters?'':'. '+esc(t))));});
   var b=mk('button','chk','Vérifier / Kiểm tra'),res=mk('div','res','');
