@@ -78,7 +78,7 @@
   .fb { border:0; background:rgba(255,255,255,.2); color:inherit; width:30px; height:26px; border-radius:6px; cursor:pointer; font-size:14px; line-height:1; }
   .fb:hover { background:rgba(255,255,255,.35); }
   .fbody { flex:1; overflow:auto; padding:10px; min-height:0; } .fbody.flush { padding:0; display:flex; }
-  .fbody.flush iframe, .fbody.flush video { flex:1; width:100%; height:100%; border:0; display:block; background:#000; }
+  .fbody.flush iframe, .fbody.flush video, .vwrap iframe, .vwrap video { flex:1; width:100%; height:100%; border:0; display:block; background:#000; }
   .fwin.min { height:auto !important; min-height:0; width:300px !important; resize:none; } .fwin.min .fbody { display:none; }
   .fwin.max { left:0 !important; top:0 !important; width:100vw !important; height:100vh !important; border-radius:0; resize:none; }
   /* thanh media dính trên cùng khi cuộn */
@@ -171,6 +171,9 @@
 <script>
 /* ===== CẤU HÌNH: dán URL Web App Apps Script (kết thúc bằng /exec) ===== */
 window.TCF_API = "https://script.google.com/macros/s/AKfycbwnd0CZpBbhDrJfjXyyHH17z052-wRTebSE-Fkkfr90LJPg6qDqCfulr1IVoZfC25sd/exec";
+/* API key Google (chỉ bật Drive API, giới hạn trang https://tieng-phap.github.io/*) → audio/video phát thẳng từ Drive, nhanh hơn.
+   Để trống = dùng cách cũ (tải qua Apps Script). */
+window.TCF_DRIVE_KEY = "AIzaSyDzTWiSBeI5d1kHidf0x89YNlnjJ7yuBjE";
 </script>
 <script>
 (function(){
@@ -450,7 +453,7 @@ function hydrate(pg){
     score();});
   [].forEach.call(pg.querySelectorAll('.resume-box'),resumeBox);
   [].forEach.call(pg.querySelectorAll('.vid'),function(v){var src=v.getAttribute('data-src'),t=v.getAttribute('data-title')||'Vidéo';v.innerHTML='';
-    var b=mk('button','chk vbtn2','🎬 '+esc(t));b.type='button';b.onclick=function(){win('🎬 '+t,'<iframe src="'+esc(src)+'" allow="autoplay; fullscreen" allowfullscreen></iframe>',{w:860,h:520,flush:true});};v.appendChild(b);});}
+    var b=mk('button','chk vbtn2','🎬 '+esc(t));b.type='button';b.onclick=function(){win('🎬 '+t,vidNode(src),{w:860,h:520,flush:true});};v.appendChild(b);});}
 function resumeBox(box){var key=box.getAttribute('data-key'),title=box.getAttribute('data-title')||'';box.innerHTML='';
   box.appendChild(mk('div','rbh','<b>✍️ Résumé</b><span class="vi"> — Tóm tắt bài này bằng lời của bạn (bằng tiếng Pháp). Quản trị viên sẽ đọc và góp ý cho bạn.</span>'));
   var ta=mk('textarea','rta','');ta.rows=6;ta.placeholder='Résumez le document avec vos propres mots…';ta.spellcheck=true;ta.lang='fr';
@@ -569,6 +572,14 @@ function mediaHtml(u,k){
   if(k==='au')return '<audio controls preload="none" src="'+(id?'https://drive.google.com/uc?export=download&id='+id:u)+'"></audio>';
   if(id)return '<iframe src="https://drive.google.com/file/d/'+id+'/preview" allow="autoplay" allowfullscreen></iframe>';
   return '<video controls preload="metadata" src="'+u+'"></video>';}
+var DKEY=String(window.TCF_DRIVE_KEY||'').trim(),PF={};
+function dapi(id){return 'https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id)+'?alt=media&key='+encodeURIComponent(DKEY);}
+/* Video: phát thẳng (tua được) nếu có API key; lỗi thì quay về trình phát nhúng của Drive */
+function vidNode(u){var id=driveId(u),w=mk('div','vwrap','');w.style.cssText='flex:1;display:flex;';
+  function ifr(){w.innerHTML=id?'<iframe src="https://drive.google.com/file/d/'+id+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>':mediaHtml(u,'vd');}
+  if(id&&DKEY){var v=document.createElement('video');v.controls=true;v.preload='auto';v.setAttribute('playsinline','');v.src=dapi(id);
+    v.addEventListener('error',function(){ifr();},{once:true});w.appendChild(v);}else ifr();
+  return w;}
 var AC={};
 function loadAud(n){var key=n+'|'+AUD[n];if(AC[key])return Promise.resolve(AC[key]);
   return R('getAudioData',n).then(function(d){var bin=atob(d.b64),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
@@ -576,13 +587,16 @@ function loadAud(n){var key=n+'|'+AUD[n];if(AC[key])return Promise.resolve(AC[ke
 function fixMedia(pic){
   var a=pic.querySelector('audio[data-n]');
   if(a){var box=pic.querySelector('.aload');
-    loadAud(a.getAttribute('data-n')).then(function(src){a.src=src;if(box)box.remove();}).catch(function(e){if(box)box.textContent='⚠ Không tải được audio: '+errm(e)+' (kiểm tra link và quyền truy cập file Drive).';});}
+    function viaScript(){if(box)box.textContent='⏳ Đang tải audio…';
+      loadAud(a.getAttribute('data-n')).then(function(src){a.src=src;if(box)box.remove();}).catch(function(e){if(box)box.textContent='⚠ Không tải được audio: '+errm(e)+' (kiểm tra link và quyền truy cập file Drive).';});}
+    if(a.getAttribute('src')){if(box)box.remove();a.addEventListener('error',function(){box=mk('div','vi aload','');a.parentNode.appendChild(box);viaScript();},{once:true});}
+    else viaScript();}
   var im=pic.querySelector('img');
   if(im)im.addEventListener('error',function(){var d=document.createElement('div');d.className='ph vi';d.textContent='⚠ Không hiển thị được ảnh. Kiểm tra: đây có đúng là link HÌNH ẢNH và đã chia sẻ “Bất kỳ ai có đường liên kết” chưa?';im.parentNode.replaceChild(d,im);});}
 function paint(key){var k=kindOf(key),n=numOf(key),u=store(key)[n]||(k==='img'?imgUrl(n):'');
   if(k==='img')return u?'<img src="'+imgSrc(u)+'" alt="">':'<div class="ph vi">Chưa có hình ảnh</div>';
   if(k==='vd')return u?'<button class="chk alt vbtn" data-n="'+n+'">🎬 Xem video (mở cửa sổ lớn)</button>':(EDIT?'<div class="ph vi">🎬 Chưa có video</div>':'');
-  if(u&&driveId(u))return '<audio controls preload="none" data-n="'+n+'"></audio><div class="vi aload">⏳ Đang tải audio…</div>';
+  if(u&&driveId(u))return DKEY?'<audio controls preload="auto" data-n="'+n+'" src="'+dapi(driveId(u))+'"></audio>':'<audio controls preload="none" data-n="'+n+'"></audio><div class="vi aload">⏳ Đang tải audio…</div>';
   return u?mediaHtml(u,k):(EDIT?'<div class="ph vi">🔊 Chưa có audio</div>':'');}
 var LB={img:'🖼 Hình ảnh',au:'🔊 Audio',vd:'🎬 Video'};
 function slot(key){var k=kindOf(key),w=mk('div','slot k-'+k+(EDIT?' edt':''),''),p=mk('div','pic '+k,paint(key));fixMedia(p);
@@ -620,7 +634,7 @@ function win(title,content,o){o=o||{};
   bc.onclick=function(){w.remove();};
   return w;}
 function topWin(){var a=[].slice.call(document.querySelectorAll('.fwin'));a.sort(function(x,y){return (+y.style.zIndex)-(+x.style.zIndex);});return a[0];}
-function openVideo(u){win('🎬 Video',mediaHtml(u,'vd'),{w:820,h:500,flush:true});}
+function openVideo(u){win('🎬 Video',vidNode(u),{w:820,h:500,flush:true});}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var w=topWin();if(w)w.remove();}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vbtn');if(b){var u=VID[b.getAttribute('data-n')];if(u)openVideo(u);}});
 function shrink(file,cb,mx){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,(mx||1200)/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',0.85));};im.src=r.result;};r.readAsDataURL(file);}
@@ -751,11 +765,15 @@ function slide(){
     done.forEach(function(x){if(!lines(x.st).length)return;
       panel(ex,'🔎 Étapes · Các bước phân tích'+(grp?' – câu '+x.n:''),function(v){return stTable(x,v);},function(){return getVi(x,'st');});});}
   explain();
+  prefetchNext();
   if(EDIT)xs.forEach(function(x){s.appendChild(qEditor(x));});
   var nav=mk('div','qnav',''),pv=mk('button','chk alt','◀ Trang trước'),nx=mk('button','chk','Trang sau ▶');
   pv.disabled=qi()===0;nx.disabled=qi()>=PG.length-1;
   pv.onclick=function(){go2(-1);};nx.onclick=function(){go2(1);};nav.appendChild(pv);nav.appendChild(nx);s.appendChild(nav);
 }
+function prefetchNext(){var nx=PG[qi()+1];if(!nx)return;var k=mkey(nx[0]),u=AUD[k];if(!u||!driveId(u))return;
+  if(DKEY){if(!PF[k]){var a=new Audio();a.preload='auto';a.src=dapi(driveId(u));PF[k]=a;}}  // trình duyệt tải sẵn phần đầu
+  else loadAud(k).catch(function(){});}
 function go2(d){var j=qi()+d;if(j<0||j>=PG.length)return;QIS[CUR]=j;drawRail();slide();var sl=$('slide');if(sl&&sl.getBoundingClientRect().top<0)window.scrollTo({top:sl.offsetTop-80,behavior:'smooth'});}
 document.addEventListener('keydown',function(e){var t=curTab();if(!t||t.type!=='quiz'||EDIT)return;var g=e.target.tagName;if(g==='INPUT'&&e.target.type!=='radio'||g==='TEXTAREA'||g==='SELECT')return;if(e.key==='ArrowRight')go2(1);if(e.key==='ArrowLeft')go2(-1);});
 
