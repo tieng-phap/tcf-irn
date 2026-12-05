@@ -159,7 +159,9 @@
   @media (prefers-color-scheme: dark) { .chk.alt { color:#93c5fd; border-color:#3b5b8f; } }
   .chk.vbtn2 { background:linear-gradient(180deg,#f97316,#c2410c); border-color:#c2410c; }
   .chk.vtr { background:linear-gradient(180deg,#8b5cf6,#6d28d9); border-color:#6d28d9; margin:0; }
-  .fab { background:linear-gradient(135deg,#ec4899,#f97316); }
+  .hfb { border:0; border-radius:20px; padding:5px 12px; background:linear-gradient(135deg,#ec4899,#f97316); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; box-shadow:0 1px 4px rgba(0,0,0,.25); flex:none; }
+  .hfb:hover { filter:brightness(1.1); }
+  @media (max-width:520px) { .hfl { display:none; } .hfb { padding:5px 9px; } }
   .fhead { background:linear-gradient(90deg,#1f3a6e,#2b5cab); color:#fff; }
   #toast { background:#0d9488; color:#fff; }
   /* rail câu hỏi */
@@ -195,6 +197,12 @@
   .popc { font-size:15px; } .popc .popb { display:none; }
   .popc > details.cor { border:0; padding:0; margin:0; background:none; } .popc > details.cor > summary { display:none; }
   .popc > .quiz-box { margin:0; border:0; background:none; padding:0; }
+  .bookb { border:1px solid var(--line); border-left:5px solid #0d9488; border-radius:8px; padding:8px 12px; margin:6px 0 12px; background:color-mix(in srgb,#0d9488 6%,var(--card)); font-size:14.5px; }
+  .bookb.bv { border-left-color:#7c3aed; background:color-mix(in srgb,#7c3aed 6%,var(--card)); }
+  .bookb .bkt { display:block; color:#0f766e; margin-bottom:2px; } .bookb.bv .bkt { color:#6d28d9; }
+  .bookb p { margin:6px 0 0; } .bookb .bkc { margin:0 0 8px; padding-bottom:6px; border-bottom:1px dashed var(--line); } .bookb .bka { color:#b45309; font-weight:600; }
+  @media (prefers-color-scheme: dark) { .bookb .bkt{color:#5eead4} .bookb.bv .bkt{color:#c4b5fd} .bookb .bka{color:#fcd34d} }
+  .ptab tr.lock td { text-align:center; font-size:13.5px; color:var(--muted); background:color-mix(in srgb,#7c3aed 6%,var(--bg)); font-style:italic; }
 </style>
 </head>
 <body>
@@ -205,7 +213,7 @@
   <div id="top">
     <header class="hbar">
       <span class="brand">📘 TCF Prep</span>
-      <span class="who"><span id="me"></span><button class="chk alt" id="out">Đăng xuất</button></span>
+      <span class="who"><button class="hfb" id="fab" title="Góp ý cho quản trị viên (có thể dán hình)">💬 <span class="hfl">Góp ý</span></button><span id="me"></span><button class="chk alt" id="out">Đăng xuất</button></span>
     </header>
     <div class="nbar">
       <select id="docsel" class="docsel" title="Tài liệu / Document"></select>
@@ -215,7 +223,6 @@
     <div id="atools" style="display:none"></div>
   </div>
   <main><div id="tabc"></div></main>
-  <button class="fab" id="fab" title="Góp ý cho quản trị viên">💬 Góp ý</button>
 </div>
 <div id="toast"></div>
 
@@ -783,9 +790,13 @@ function trTable(xs,vis){var t=mk('table','ptab','<tr><th>Français</th><th>Ti�
       var pre=grp&&s.k==='q'?'Q'+x.n+'. ':'';
       t.appendChild(mk('tr','','<td>'+esc(pre+s.s)+'</td><td class="vt">'+(vi?esc(pre+(vi[i]||'')):'⏳ Đang dịch…')+'</td>'));});});
   return t;}
-function stTable(x,vi){var t=mk('table','ptab','<tr><th>Français</th><th>Tiếng Việt</th></tr>');
-  lines(x.st).forEach(function(s,i){var m=s.match(/^(#{2,3})\s+(.*)$/),v=vi?esc(String(vi[i]||'').replace(/^#{2,3}\s+/,'')):'⏳ Đang dịch…';
+/* Phần « Se préparer » (câu 1–12): sách có 2 kiểu – Découvrez la méthode (m) và C'est à vous (v) */
+var BOOKM={1:'m',2:'v',3:'m',4:'v',5:'m',6:'v',7:'m',8:'v',9:'m',10:'m',11:'v',12:'v'};
+function bookMode(x){return (x.set||'quiz')==='quiz'&&BOOKM[x.n]||'';}
+function stTable(x,vi,f){var t=mk('table','ptab','<tr><th>Français</th><th>Tiếng Việt</th></tr>'),hid=0;
+  lines(x.st).forEach(function(s,i){if(f&&!f(i,s)){hid++;return;}var m=s.match(/^(#{2,3})\s+(.*)$/),v=vi?esc(String(vi[i]||'').replace(/^#{2,3}\s+/,'')):'⏳ Đang dịch…';
     t.appendChild(mk('tr',m?(m[1].length===2?'sh':'sh2'):'','<td>'+esc(m?m[2]:s)+'</td><td class="vt">'+v+'</td>'));});
+  if(hid)t.appendChild(mk('tr','lock','<td colspan="2">🔒 <span class="fr">La suite (avec la réponse) s’affiche après « Vérifier ».</span><span class="vi">Phần còn lại (có đáp án) sẽ hiện sau khi bạn bấm « Kiểm tra ».</span></td>'));
   return t;}
 function getVi(x,which){var key=which==='st'?'_stv':'_trv',stored=which==='st'?x.stv:x.trv,n=which==='st'?lines(x.st).length:segsOf(x).length;
   if(x[key])return Promise.resolve(x[key]);if(!n)return Promise.resolve([]);
@@ -840,6 +851,13 @@ function slide(){
   var x0=xs[0],grp=xs.length>1,ins=INS[x0.t]||INS[4],k0=mkey(x0);
   s.appendChild(mk('h3','',(grp?'Questions '+x0.n+'–'+xs[xs.length-1].n:'Question '+x0.n)+' <small>· '+esc(secOf(x0))+' · type '+x0.t+(grp?' · '+xs.length+' câu chung 1 bài nghe':'')+'</small>'));
   s.appendChild(mk('p','','<span class="fr">'+ins[0]+'</span><span class="vi">'+ins[1]+'</span>'));
+  var md=bookMode(x0);
+  if(md){var lv=esc(x0.lv||''),nq=grp?'aux questions '+x0.n+' et '+xs[xs.length-1].n:'à la question '+x0.n,nv=grp?'câu '+x0.n+'–'+xs[xs.length-1].n:'câu '+x0.n,h='';
+    if(x0.n===1)h+='<p class="bkc"><span class="fr">Vous allez maintenant vous préparer progressivement aux cinq types de questions qui composent l’épreuve de compréhension orale du TCF. Dans un premier temps, vous allez découvrir la méthode proposée pour trouver la bonne réponse (Découvrez la méthode). Ensuite, ce sera à vous de répondre à une question de même type en appliquant la méthode (C’est à vous !).</span><span class="vi">Bạn sẽ lần lượt chuẩn bị cho năm dạng câu hỏi của bài thi nghe hiểu TCF. Trước tiên, bạn khám phá phương pháp tìm đáp án đúng (Découvrez la méthode). Sau đó đến lượt bạn trả lời một câu cùng dạng bằng cách áp dụng phương pháp (C’est à vous !).</span></p>';
+    h+=md==='m'?'<b class="bkt">▶ Découvrez la méthode</b><span class="fr">L’exercice proposé est basé sur une question de niveau '+lv+'. Prenez connaissance de la question puis suivez les étapes de la méthode proposée.</span><span class="vi">Bài tập dựa trên một câu hỏi trình độ '+lv+'. Đọc kỹ câu hỏi rồi làm theo các bước của phương pháp ở bên dưới; bước cuối (có đáp án) hiện sau khi bạn kiểm tra.</span>'
+      :'<b class="bkt">→ C’est à vous !</b><span class="fr">Appliquez la méthode pour trouver la réponse '+nq+' de niveau '+lv+'.</span><span class="vi">Đến lượt bạn! Áp dụng phương pháp để tìm đáp án '+nv+' (trình độ '+lv+'). Các bước cần làm ở bên dưới; lời giải đầy đủ hiện sau khi bạn kiểm tra.</span>';
+    if(x0.t===2)h+='<p class="bka"><span class="fr">⚠ Attention ! Vous entendez la question après l’écoute du document.</span><span class="vi">⚠ Lưu ý! Câu hỏi được đọc sau khi nghe xong đoạn ghi âm.</span></p>';
+    s.appendChild(mk('div','bookb '+(md==='m'?'bm':'bv'),h));}
   var mb=mk('div','mbar'+(EDIT?'':' stk'),'');
   if(EDIT||AUD[k0])mb.appendChild(slot('au'+k0));
   if(EDIT||VID[k0])mb.appendChild(slot('vd'+k0));
@@ -847,12 +865,16 @@ function slide(){
   var ex=mk('div','explain','');
   xs.forEach(function(x){s.appendChild(qBlock(x,grp,function(){drawRail();explain();}));});
   s.appendChild(ex);
-  function explain(){ex.innerHTML='';var done=xs.filter(function(x){return ANS[aKey(x)];});
-    if(!done.length){ex.style.display='none';return;}ex.style.display='';
-    if(xs.some(function(x){return segsOf(x).length;}))
+  function explain(){ex.innerHTML='';var done=xs.filter(function(x){return ANS[aKey(x)];}),
+      pre=xs.filter(function(x){return !ANS[aKey(x)]&&bookMode(x)&&lines(x.st).length;});
+    if(!done.length&&!pre.length){ex.style.display='none';return;}ex.style.display='';
+    if(done.length&&xs.some(function(x){return segsOf(x).length;}))
       panel(ex,'📄 Transcription · Lời thoại',function(v){return trTable(xs,v);},function(){return Promise.all(xs.map(function(x){return getVi(x,'tr');}));});
-    done.forEach(function(x){if(!lines(x.st).length)return;
-      panel(ex,'🔎 Étapes · Các bước phân tích'+(grp?' – câu '+x.n:''),function(v){return stTable(x,v);},function(){return getVi(x,'st');});});}
+    xs.forEach(function(x){var L=lines(x.st);if(!L.length)return;var a=ANS[aKey(x)],m=bookMode(x),f=null,ti='🔎 Étapes · Các bước phân tích';
+      if(!a){if(!m)return;
+        if(m==='m'){var lh=-1;L.forEach(function(z,i){if(/^##\s/.test(z))lh=i;});f=function(i){return i<lh;};ti='🧭 Découvrez la méthode · Các bước của phương pháp';}
+        else{f=function(i,z){return /^##\s/.test(z);};ti='✍️ C’est à vous · Các bước bạn cần tự làm';}}
+      panel(ex,ti+(grp?' – câu '+x.n:''),function(v){return stTable(x,v,f);},function(){return getVi(x,'st');});});}
   explain();
   prefetchNext();
   if(EDIT)xs.forEach(function(x){s.appendChild(qEditor(x));});
